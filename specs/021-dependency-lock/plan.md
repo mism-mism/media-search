@@ -5,7 +5,7 @@
 - Verify: `uv export --all-extras --no-emit-project` → `uvx pip-audit
   --no-deps --disable-pip`; `uv sync --extra dev` → pytest.
 - Pillow 13 review: the release notes list no removals in the APIs used here
-  (`Image.new/open/save/convert/thumbnail/copy/putpixel`, `ImageOps.exif_transpose/crop`,
+  (`Image.new/open/save/convert/thumbnail/resize/copy/putpixel`, `.size/.format`, `ImageOps.exif_transpose/crop`,
   `ImageEnhance`). `thumbnail()` on RGBA images now applies `reducing_gap`,
   which can change output pixels slightly; no test depends on exact pixels.
 - CI: replace `setup-python` plus pip with `astral-sh/setup-uv` and

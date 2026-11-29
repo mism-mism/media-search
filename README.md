@@ -56,12 +56,12 @@ Dockerでの起動は[Docker起動手順](docs/run-docker.md)を参照してく�
 
 ```bash
 uv sync --locked --extra dev
-EMBEDDER=fake python -m uvicorn media_search.main:app --port 8000
+EMBEDDER=fake uv run python -m uvicorn media_search.main:app --port 8000
 ```
 
 ### Geminiの有効化と処理上限
 
-ローカルでは画像解析は既定で無効です。有効化には`.[gcp]`の追加依存、Google Cloudの認証・API・権限設定が必要です。
+ローカルでは画像解析は既定で無効です。有効化には`uv sync --locked --extra gcp`で入る追加依存、Google Cloudの認証・API・権限設定が必要です。
 [日本語AIタグの設定](docs/image-auto-tags.md)に沿って設定してください。
 
 | 環境変数 | 既定・用途 |
