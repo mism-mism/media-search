@@ -38,13 +38,12 @@ Geminiは取り込み時の画像解析に使い、検索時には呼び出し�
 
 ## ローカル起動
 
-Python 3.10以上と、動画処理用の`ffmpeg`を用意してください。
+[uv](https://docs.astral.sh/uv/)（Python 3.11以上を使用）と、動画処理用の`ffmpeg`を用意してください。
 実際の意味検索にはOpenCLIPを使用し、初回起動時にモデルのダウンロード・読み込みが発生します。
 
 ```bash
-python3 -m venv .venv
+uv sync --locked --extra dev --extra semantic   # uv.lock の固定版を .venv に入れる
 source .venv/bin/activate
-python -m pip install -e ".[dev,semantic]"
 EMBEDDER=local python -m uvicorn media_search.main:app --port 8000
 ```
 
@@ -56,13 +55,13 @@ Dockerでの起動は[Docker起動手順](docs/run-docker.md)を参照してく�
 `fake`は動作確認用で、意味検索の精度評価には使えません。
 
 ```bash
-python -m pip install -e ".[dev]"
-EMBEDDER=fake python -m uvicorn media_search.main:app --port 8000
+uv sync --locked --extra dev
+EMBEDDER=fake uv run python -m uvicorn media_search.main:app --port 8000
 ```
 
 ### Geminiの有効化と処理上限
 
-ローカルでは画像解析は既定で無効です。有効化には`.[gcp]`の追加依存、Google Cloudの認証・API・権限設定が必要です。
+ローカルでは画像解析は既定で無効です。有効化には`uv sync --locked --extra gcp`で入る追加依存、Google Cloudの認証・API・権限設定が必要です。
 [日本語AIタグの設定](docs/image-auto-tags.md)に沿って設定してください。
 
 | 環境変数 | 既定・用途 |

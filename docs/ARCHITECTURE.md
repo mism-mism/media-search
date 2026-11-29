@@ -99,7 +99,7 @@ reviews (profile **full**) pass.
 
 | Choice | Decision |
 |--------|----------|
-| Language | **Python 3.10+** (container target **3.12** when available) |
+| Language | **Python 3.11+** (container target **3.12** when available) |
 | HTTP API | **FastAPI** |
 | Minimal UI | Static/templates served by the same app (no separate SPA framework required for 001) |
 | Media tooling | **ffmpeg** (frames) + **Pillow** (images) |
